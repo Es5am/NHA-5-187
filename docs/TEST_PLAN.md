@@ -92,7 +92,7 @@ Volumes, radiomics, confidence maps and the web app are tested in their own task
 | Item | Value |
 | --- | --- |
 | Date locked | 2026-12-01 |
-| Plan commit hash on `main` | `[FILL IN after merge]` |
+| Plan commit hash on `main` | `e6989510885868242b2a182bc297d30656766a2d` (the commit that locked this plan) |
 | SHA-256 of `split_v1.csv` | `a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc` |
 | Approved by | Mohamed Tagy, 2026-12-01 |
 
