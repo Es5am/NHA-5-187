@@ -1,6 +1,6 @@
 # Final test plan (M5-T01)
 
-**Status: DRAFT until the lock section at the bottom is filled in.**
+**Status: LOCKED on 2026-12-01 (section 7).**
 After the lock, nobody changes the rules below. Any later change is written in the "Amendments" table, with the date and the reason, and the original text stays as it is.
 
 Written by: Yasmin Mahmoud (helper: Alaa Emad). Reviewed by: Mohamed Tagy.
@@ -13,7 +13,7 @@ This plan is written **before any result on the locked test data has been seen**
 | --- | --- |
 | Model | seg-model v1 (nnU-Net `3d_fullres`, trainer `nnUNetTrainer_50epochs`, fold 0) |
 | Checkpoint | `checkpoint_best.pth`, SHA-256 `7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0` (the value in `models/registry/seg-model/v1/manifest.json`) |
-| Code version | commit hash: `[FILL IN at lock time]` |
+| Code version | commit hash: `e71e1c6859f1e81a7b0d0d2f6b967690e4970a30` (`scripts/` and `src/` must be identical to this commit for the final run) |
 
 The model is **not retrained, tuned or changed** after this plan is locked.
 
@@ -91,10 +91,10 @@ Volumes, radiomics, confidence maps and the web app are tested in their own task
 
 | Item | Value |
 | --- | --- |
-| Date locked | `[FILL IN]` |
+| Date locked | 2026-12-01 |
 | Plan commit hash on `main` | `[FILL IN after merge]` |
 | SHA-256 of `split_v1.csv` | `a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc` |
-| Approved by | Mohamed Tagy `[date]` |
+| Approved by | Mohamed Tagy, 2026-12-01 |
 
 ## 8. Amendments (after the lock)
 
