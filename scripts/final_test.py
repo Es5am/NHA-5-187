@@ -119,10 +119,11 @@ def check_checkpoint(results_dir: Path) -> Path:
 
 
 def plan_code_version(plan_path: Path) -> str:
+    """Code version written in the locked plan. Works for the plain-text table and for a Markdown table row."""
     text = plan_path.read_text(encoding="utf-8")
-    if "[FILL IN" in text:
-        sys.exit("REFUSED: TEST_PLAN.md still has [FILL IN] (the plan is not locked).")
-    m = re.search(r"Code version\s+commit hash:\s*([0-9a-fA-F]{7,40})", text)
+    if re.search(r"fill\s*in", text, re.IGNORECASE):
+        sys.exit("REFUSED: TEST_PLAN.md still has a FILL IN placeholder (the plan is not locked).")
+    m = re.search(r"Code version.*?commit hash\W*([0-9a-fA-F]{7,40})\b", text)
     if not m:
         sys.exit("REFUSED: could not read the 'Code version' commit hash from TEST_PLAN.md.")
     return m.group(1).lower()
@@ -215,29 +216,35 @@ def plan_jobs(manifest, patients, dataset, label_map, seg_file=None, image_regex
     return jobs, excluded, tables
 
 
+def _norm(name: str) -> str:
+    """Archive member names may or may not start with './' (BraTS 2021 does); compare without it."""
+    return name[2:] if name.startswith("./") else name
+
+
 def extract_and_clean(S, tar_path, jobs, raw_dir, processed_root, dataset):
     """Read the archive once; for each wanted file: extract, check its SHA-256 from the manifest, clean it, delete the raw file."""
     def out_path(j):
         return Path(processed_root) / dataset / j["subject_id"] / str(j["timepoint_raw"]) / f"{j['scan']}.nii.gz"
 
-    todo = {j["path_in_archive"]: j for j in jobs if not out_path(j).exists()}      # a re-run skips finished files
+    todo = {_norm(j["path_in_archive"]): j for j in jobs if not out_path(j).exists()}      # a re-run skips finished files
     failures, wanted = [], set(todo)
     print(f"cleaning: {len(jobs)} files planned, {len(todo)} still to do")
     if wanted:
         with tarfile.open(tar_path, "r|", bufsize=16 * 1024 * 1024) as tar:
             for member in tar:
-                if member.name not in wanted:
+                key = _norm(member.name)
+                if key not in wanted:
                     continue
                 tar.extract(member, raw_dir, filter="data")
-                j, raw_file = todo[member.name], Path(raw_dir) / member.name
+                j, raw_file = todo[key], Path(raw_dir) / member.name
                 if sha256(raw_file) != j["sha256"]:
-                    raise RuntimeError(f"checksum mismatch: {member.name}")
+                    raise RuntimeError(f"checksum mismatch: {key}")
                 status, error = S.standardize_file(SimpleNamespace(dataset=dataset, scan=j["scan"], path=str(raw_file),
                                                                    out_path=str(out_path(j))))
                 if status not in ("done", "skipped"):
                     failures.append(dict(patient=j["subject_id"], timepoint=j["timepoint_raw"], reason=f"cleaning failed: {j['scan']}: {error}"))
                 raw_file.unlink()
-                wanted.discard(member.name)
+                wanted.discard(key)
                 if not wanted:
                     break
         if wanted:
