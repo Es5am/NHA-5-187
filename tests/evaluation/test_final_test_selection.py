@@ -36,7 +36,7 @@ def plan(masks, **kw):
 
 
 def test_main_wt_only_and_not_scored_patients():
-    jobs, excluded, tables = plan({"A": "0,1,2,4", "B": "0,1,2", "C": "0,1,2,3,4", "D": "0,3", "E": "0,1,2,5", "F": None})
+    jobs, excluded, tables, _ = plan({"A": "0,1,2,4", "B": "0,1,2", "C": "0,1,2,3,4", "D": "0,3", "E": "0,1,2,5", "F": None})
     assert tables == {("A", "0"): "main", ("B", "0"): "main", ("C", "0"): "wt_only", ("D", "0"): "wt_only"}
     reasons = {e["patient"]: e["reason"] for e in excluded}
     assert reasons == {"E": "mask has an undocumented label (5)", "F": "no expert mask"}
@@ -66,3 +66,43 @@ def test_wt_only_rows_do_not_report_tc_and_et(tmp_path):
             dict(id="b/0", patient="b", WT_dice=0.7, WT_hd95=4.0, TC_dice=nan, TC_hd95=nan, ET_dice=nan, ET_hd95=nan)]
     assert summarize_group(rows[:1])["TC"]["dice_mean"] == pytest.approx(0.8)
     assert summarize_group(rows)["WT"]["dice_mean"] == pytest.approx(0.8)
+
+
+def test_manifest_flag_does_not_exclude_a_scan():
+    m = manifest({"A": "0,1,2,4"})
+    m.loc[m.scan == "t1", "error"] = "unreadable: HeaderDataError"
+    jobs, excluded, _, flagged = final_test.plan_jobs(m, {"A"}, "utsw", {4: 3}, seg_file=SEG, ambiguous="keep",
+                                                      label_rule=RULE)
+    assert not excluded and {j["subject_id"] for j in jobs} == {"A"}
+    assert flagged == {"unreadable: HeaderDataError": 1}
+
+
+def test_real_utsw_manifest_gives_the_tables_of_the_plan():
+    """The repository manifest (CSV only, no scan opened) with the frozen group B rules: TEST_PLAN.md section 2."""
+    from bmts.data.cleaning.standardize import LABEL_MAP
+    cfg = final_test.GROUPS["B"]
+    m = pd.read_csv(SCRIPT.parents[1] / "data" / "manifests" / "utsw_manifest.csv", dtype=str, keep_default_na=False)
+    jobs, excluded, tables, _ = final_test.plan_jobs(m, set(m.subject_id) - {""}, "utsw", LABEL_MAP["utsw"], cfg["seg_file"],
+                                                     cfg["image_regex"], cfg["ambiguous"], cfg["label_rule"],
+                                                     archive="external_utsw_glioma.tar")
+    reasons = pd.Series([e["reason"] for e in excluded]).value_counts().to_dict()
+    assert reasons == {"no expert mask": 263, "mask has an undocumented label (5)": 5}
+    assert pd.Series(list(tables.values())).value_counts().to_dict() == {"main": 241, "wt_only": 116}
+    assert {j["file_name"] for j in jobs} == {"brain_t1.nii.gz", "brain_t1ce.nii.gz", "brain_t2.nii.gz",
+                                              "brain_flair.nii.gz", "rtumorseg_manual_correction.nii.gz"}
+
+
+def test_brats_files_listed_twice_are_taken_from_the_main_archive():
+    m = pd.read_csv(SCRIPT.parents[1] / "data" / "manifests" / "brats2021_manifest.csv", dtype=str, keep_default_na=False)
+    pts = {"BraTS2021_00495", "BraTS2021_00621", "BraTS2021_00000"}
+    jobs, excluded, _, _ = final_test.plan_jobs(m, pts, "brats2021", {4: 3}, archive="BraTS2021_Training_Data.tar")
+    assert not excluded and len(jobs) == 15
+    assert {j["archive"] for j in jobs} == {"BraTS2021_Training_Data.tar"}
+
+
+@pytest.mark.parametrize("flag", [["--seg-file", "x.nii.gz"], ["--image-regex", "x"], ["--ambiguous-labels", "keep"]])
+def test_final_mode_refuses_rule_overrides(flag):
+    base = ["--split-csv", "s.csv", "--nnunet-results", "r", "--work-dir", "w", "--out-dir", "o",
+            "--final", "--group", "B", "--plan-commit", "abc1234"]
+    with pytest.raises(SystemExit):
+        final_test.main(base + flag)

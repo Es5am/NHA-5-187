@@ -29,11 +29,14 @@ The model is **not retrained, tuned or changed** after this plan is locked.
 
 The patient numbers come from `BrainMRI_Data/qc/split_v1.csv`. The manifests in the repository list one more patient for UTSW (626) and for Africa (147); the split file is the one that counts. The split file has 1,087 locked rows. That is 188 + 146 + 625 = 959 patients plus about 128 scans of the 36 MU and RHUH test patients. The exact number of scans is printed when the test is run. Not all of them are scored, see the UTSW paragraph below.
 
-UTSW: 263 of the 625 locked UTSW patients have only an automatic FeTS mask ("Manually Refined Segmentation" = No in the TCIA metadata) and are not scored. For the 362 expert-corrected patients the reference mask is `rtumorseg_manual_correction.nii.gz`. The published description gives three regions but not the label numbers. The 241 masks that use only labels 0, 1, 2 and 4 (4 = ET) are scored for WT, TC and ET. 116 masks also contain label 3 and 5 contain label 5, whose meaning is not documented. The 357 masks without label 5 are scored for WT only, with WT = labels 1, 2, 3 and 4. The 5 masks with label 5 are not scored. The patients are chosen from the `label_values` column of `data/manifests/utsw_manifest.csv` before any prediction is made, and the numbers of patients not scored are reported with the reason.
+UTSW: 263 of the 625 locked UTSW patients have only an automatic FeTS mask ("Manually Refined Segmentation" = No in the TCIA metadata) and are not scored. For the 362 expert-corrected patients the reference mask is `rtumorseg_manual_correction.nii.gz`. The published description gives three regions but not the label numbers. The 241 masks that use only labels 0, 1, 2 and 4 (4 = ET) are scored for WT, TC and ET. 116 masks also contain label 3 and 5 contain label 5, whose meaning is not documented. The 357 masks without label 5 are scored for WT only, with WT = labels 1, 2, 3 and 4. The 5 masks with label 5 are not scored. The patients are chosen from the `label_values` column of `data/manifests/utsw_manifest.csv` before any prediction is made, and the numbers of patients not scored are reported with the reason. The images are the FeTS-processed files `brain_t1`, `brain_t1ce`, `brain_t2` and `brain_flair` (`.nii.gz`), the images the masks were drawn on; the `*_ants` variants are not used.
+
+The file and label rules of every group (reference mask, image files, label rules) are written in `GROUPS` in `scripts/final_test.py`, so the code version in section 1 covers them. In the final run they cannot be changed from the command line.
 
 Rules:
 - Only patients marked locked in `split_v1.csv` (`test`, `external` or `lockbox = True`) are used here. They were never used for training, validation or tuning.
-- Patients who are in BraTS 2021 are not allowed in the external groups (`data/manifests/unified_subject_index.csv` is used to check this).
+- Patients who are in BraTS 2021 are not allowed in the external groups. This was checked at the source level in `docs/dataset_research.md`: UT Southwestern is not a BraTS 2021 contributing site, and BraTS-Africa, MU-Glioma-Post and RHUH-GBM are independent of the BraTS 2021 sources. The overlap columns of `unified_subject_index.csv` are empty for these datasets, so they are not used. As an extra check, no file of UTSW, BraTS-Africa, MU-Glioma-Post or RHUH-GBM (10,783 files in their manifests) has the same SHA-256 or MD5 as a BraTS 2021 file (checked on 2026-12-01). This only finds byte-identical files.
+- A scan is left out only when it has no expert mask, its mask has an undocumented label (UTSW label 5, see above), or a file cannot be read (checksum or cleaning fails). Every left-out scan is listed in `excluded.csv` with the reason. A flag in the error column of a manifest (for example `unreadable: HeaderDataError` for BraTS 2021) is not a reason to leave a scan out: the same flag is on training and validation files that were cleaned without errors. The number of flagged files is saved with the results.
 - Each group is scored on its own. The groups are **never merged into one number**. For D1 and D2 every scan that has an expert mask is scored, and we report both the number of patients and the number of scans.
 - The MU-Glioma-Post and RHUH-GBM patients with `split = train` or `val` were used for development, so they are **not** part of this test. All scans of one patient are always in the same group.
 - The validation patients (188) and the training patients are **not** part of this test.
@@ -58,13 +61,14 @@ Empty regions (decided now, before the test):
 - Only one mask empty: Dice = 0 and HD95 is `nan`.
 - The average of HD95 ignores `nan`, so we **also report how many patients had `nan`**, per region and per group. These are cases where the model missed a region or invented one, and they must not stay hidden.
 
-What we report for every group: mean and standard deviation of Dice and HD95 for WT, TC and ET, the number of patients, the number of `nan` cases, and the 5 worst patients per region (patient ID and score).
+What we report for every group: mean and standard deviation of Dice and HD95 for WT, TC and ET, the number of patients, the number of `nan` cases, and the 5 worst patients per region (patient ID and score). The 5 worst are the 5 scans with the lowest Dice in that region; in D1 and D2 one patient can appear more than once.
 
 For UTSW there are two tables: WT, TC and ET on the 241 patients, and WT only on the 357 patients.
 
 ## 4. How many times
 
-- The final test is run **once**, by M5-T02, with `allow_lockbox=True`.
+- The final test is run **once**, by M5-T02, with `allow_lockbox=True`, one group per session.
+- If a session is interrupted (for example a Colab disconnect), the same run continues with the same code and plan (`--resume`). No finished result is discarded or recomputed. This is not a re-run.
 - If it crashes or the numbers are clearly wrong because of a **bug** (not because the scores are low), it may be re-run after the bug is fixed. This is written in the Amendments table with the reason.
 - Low scores are **not** a reason to change the model or the plan and run again.
 

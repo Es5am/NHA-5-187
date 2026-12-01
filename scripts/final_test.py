@@ -17,14 +17,17 @@ Summaries come from bmts.evaluation.summary. Nothing is rounded. Groups are neve
 3) Final test of one group, only after TEST_PLAN.md is locked:
     python scripts/final_test.py --final --group A --plan-commit <hash> --split-csv ... --nnunet-results ... \
         --work-dir /content/nnunet_work --out-dir $BASE/runs/M5-T02
-    Group B (UTSW) uses rtumorseg_manual_correction as the reference mask and the label rules decided by Mohamed
-    (main table, WT-only table, not scored); --image-regex is needed if there are several image variants (the script
-    stops and lists them instead of choosing).
+    The file and label rules of each group are fixed in GROUPS (part of the locked code version). In final mode
+    --seg-file, --image-regex and --ambiguous-labels are refused. Group B (UTSW) uses rtumorseg_manual_correction as the
+    reference mask, the FeTS images (brain_<scan>.nii.gz) and the label rules of TEST_PLAN.md section 2.
 
 Final mode refuses to start when: the plan still has [FILL IN]; scripts or src differ from the plan's "Code version"; the git tree
 has uncommitted changes; the split file or the checkpoint SHA-256 differs from the plan; or the group's results folder
 already exists (the test runs once; use --resume only to continue the same interrupted run, same commit and plan).
-Scans without an expert mask, files that fail cleaning and manifest errors are listed in excluded.csv, never dropped silently.
+Scans are left out only when they have no expert mask, have an undocumented label (UTSW label 5) or cannot be read
+(checksum or cleaning fails); they are listed in excluded.csv, never dropped silently. A flag in the manifest error
+column (e.g. "unreadable: HeaderDataError" for BraTS 2021) does not exclude a scan: the number of flagged files is saved
+in run_meta.json, and the checksum check and the cleaning decide.
 """
 from __future__ import annotations
 
@@ -57,9 +60,10 @@ DEFAULT_LABELS = {0, 1, 2, 3}
 GROUPS = {                                               # TEST_PLAN.md section 2
     "A": dict(name="Locked BraTS 2021 test", dataset="brats2021", split="test", expected=188),
     # B: reference = refined mask; labels chosen from the manifest (never by opening a mask). See UTSW_NOTES.
+    # Images: the FeTS-processed files (brain_t1/t1ce/t2/flair.nii.gz), the ones the masks were drawn on; not the *_ants files.
     "B": dict(name="External A: UTSW-Glioma", dataset="utsw", split="external", expected=625,
-              seg_file="rtumorseg_manual_correction.nii.gz", ambiguous="keep",
-              label_rule=dict(main={"0", "1", "2", "4"}, unscored={"5"})),
+              seg_file="rtumorseg_manual_correction.nii.gz", image_regex=r"^brain_(?:t1|t1ce|t2|flair)\.nii\.gz$",
+              ambiguous="keep", label_rule=dict(main={"0", "1", "2", "4"}, unscored={"5"})),
     "C": dict(name="External B: BraTS-Africa", dataset="africa", split="external", expected=146),
     "D1": dict(name="Post-treatment: MU-Glioma-Post", dataset="mu", split="test", expected=30),
     "D2": dict(name="Longitudinal: RHUH-GBM", dataset="rhuh", split="test", expected=6),
@@ -162,17 +166,24 @@ def patients_of(split_csv, dataset: str, split: str) -> dict:
     return {c.split("__", 1)[-1]: c for c in sorted(set(rows.canonical_subject_id))}
 
 
-def plan_jobs(manifest, patients, dataset, label_map, seg_file=None, image_regex=None, ambiguous="stop", label_rule=None):
+def plan_jobs(manifest, patients, dataset, label_map, seg_file=None, image_regex=None, ambiguous="stop", label_rule=None,
+              archive=None):
     """Choose the files to clean from the manifest. Returns (jobs, excluded). Stops (instead of guessing) when a scan has
     several candidate files, or when a mask has both a label and the label it is mapped to. With label_rule (UTSW) the
-    table of each scan is decided from the label_values column of the manifest: "main", "wt_only", or not scored."""
+    table of each scan is decided from the label_values column of the manifest: "main", "wt_only", or not scored.
+    A flag in the manifest error column does not exclude a scan (the checksum and the cleaning decide); the flagged files
+    are counted in the fourth return value. With archive (the file name of the tar that is read), only files listed in
+    that archive are used: BraTS2021_00495 and _00621 are listed twice, once more in their own small tar, with the same
+    SHA-256."""
     needed = (*MODALITIES, "seg")
     df = manifest[manifest.subject_id.isin(patients) & manifest.scan.isin(needed)]
+    if archive and (df.archive == archive).any():
+        df = df[df.archive == archive]
     if seg_file:
         df = df[(df.scan != "seg") | (df.file_name == seg_file)]
     if image_regex:
         df = df[(df.scan == "seg") | df.file_name.str.contains(image_regex, regex=True)]
-    jobs, excluded, dup_msgs, amb_msgs, tables = [], [], [], [], {}
+    jobs, excluded, dup_msgs, amb_msgs, tables, flagged = [], [], [], [], {}, Counter()
     for p in sorted(set(patients) - set(df.subject_id)):
         excluded.append(dict(patient=p, timepoint="", reason="no matching file in the manifest"))
     for (subject, tp), g in df.groupby(["subject_id", "timepoint_raw"], sort=True):
@@ -187,10 +198,7 @@ def plan_jobs(manifest, patients, dataset, label_map, seg_file=None, image_regex
             excluded.append(dict(patient=subject, timepoint=tp,
                                  reason="no expert mask" if missing == ["seg"] else f"no {', '.join(missing)}"))
             continue
-        errors = [e for e in g.error if e]
-        if errors:
-            excluded.append(dict(patient=subject, timepoint=tp, reason=f"manifest error: {errors[0]}"))
-            continue
+        flagged.update(e for e in g.error if e)               # counted, not excluded
         labels = {x.strip() for x in g[g.scan == "seg"].label_values.iloc[0].split(",") if x.strip()}
         if label_rule:
             bad = labels & label_rule["unscored"]
@@ -213,7 +221,7 @@ def plan_jobs(manifest, patients, dataset, label_map, seg_file=None, image_regex
     if amb_msgs:
         sys.exit(f"STOP: {len(amb_msgs)} masks contain both labels of a label map {label_map}, e.g.\n  " +
                  "\n  ".join(amb_msgs[:8]) + "\nDecide with --ambiguous-labels exclude|keep.")
-    return jobs, excluded, tables
+    return jobs, excluded, tables, dict(flagged)
 
 
 def _norm(name: str) -> str:
@@ -384,6 +392,9 @@ def main(argv=None):
             ap.error("--final needs --group and --plan-commit")
         if args.limit or args.from_raw:
             ap.error("--limit and --from-raw are for the dry run only")
+        if args.seg_file or args.image_regex or args.ambiguous_labels:
+            ap.error("in final mode the file and label rules come from GROUPS (the locked code); "
+                     "--seg-file, --image-regex and --ambiguous-labels are refused")
         cfg = GROUPS[args.group]
         dataset, split, allow_lockbox = cfg["dataset"], cfg["split"], True
         out, from_raw = Path(args.out_dir) / args.group, True
@@ -410,17 +421,22 @@ def main(argv=None):
         print(f"WARNING: the split file has {len(patients)} patients for group {args.group}, the plan says {cfg['expected']}")
     print(f"{len(patients)} patients ({dataset}, {split})" + (f", group {args.group}: {cfg['name']}" if cfg else ""))
 
-    excluded, tables = [], {}
+    excluded, tables, flagged = [], {}, {}
+    seg_file = args.seg_file or (cfg or {}).get("seg_file")
+    image_regex = args.image_regex or (cfg or {}).get("image_regex")
+    ambiguous = args.ambiguous_labels or (cfg or {}).get("ambiguous", "stop")
     if from_raw:
         import pandas as pd
         from bmts.data.cleaning import standardize as S
         manifest = pd.read_csv(Path(args.manifest_dir) / f"{dataset}_manifest.csv", dtype=str, keep_default_na=False)
-        seg_file = args.seg_file or (cfg or {}).get("seg_file")
-        ambiguous = args.ambiguous_labels or (cfg or {}).get("ambiguous", "stop")
-        jobs, excluded, table_of = plan_jobs(manifest, set(patients), dataset, S.LABEL_MAP.get(dataset, {}), seg_file,
-                                             args.image_regex, ambiguous, (cfg or {}).get("label_rule"))
+        tar_path = Path(args.tar or S.TARS[dataset])
+        jobs, excluded, table_of, flagged = plan_jobs(manifest, set(patients), dataset, S.LABEL_MAP.get(dataset, {}),
+                                                      seg_file, image_regex, ambiguous, (cfg or {}).get("label_rule"),
+                                                      archive=tar_path.name)
+        if flagged:
+            print(f"manifest flags (not a reason to exclude; checksum and cleaning decide): {flagged}")
         tables = {f"{patients[s]}/{tp}": t for (s, tp), t in table_of.items()}
-        failures = extract_and_clean(S, args.tar or S.TARS[dataset], jobs, args.raw_dir, args.processed_root, dataset)
+        failures = extract_and_clean(S, tar_path, jobs, args.raw_dir, args.processed_root, dataset)
         excluded += failures
         cases = list_cases(args.split_csv, args.processed_root, splits=(split,), datasets=(dataset,),
                            allow_lockbox=allow_lockbox, on_missing="skip")
@@ -437,8 +453,8 @@ def main(argv=None):
 
     meta = {"mode": "FINAL" if args.final else "DRY RUN (unlocked splits only)", "group": args.group,
             "date": dt.datetime.now().isoformat(timespec="seconds"), "dataset": dataset, "split": split,
-            "limit": args.limit, "from_raw": from_raw, "seg_file": args.seg_file or (cfg or {}).get("seg_file"), "image_regex": args.image_regex,
-            "ambiguous_labels": args.ambiguous_labels or (cfg or {}).get("ambiguous", "stop"), "git_head": git("rev-parse", "HEAD"),
+            "limit": args.limit, "from_raw": from_raw, "seg_file": seg_file, "image_regex": image_regex,
+            "ambiguous_labels": ambiguous, "manifest_flagged_files": flagged, "git_head": git("rev-parse", "HEAD"),
             "git_dirty": bool(git("status", "--porcelain", "--untracked-files=no")), "plan_commit": args.plan_commit, "checkpoint": str(checkpoint),
             "checkpoint_sha256": CHECKPOINT_SHA256, "split_csv_sha256": sha256(args.split_csv)}
     (out / "run_meta.json").write_text(json.dumps(meta, indent=2))
