@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "mode": "FINAL",
+    "group": "C",
+    "date": "2026-12-02T08:15:56",
+    "dataset": "africa",
+    "split": "external",
+    "limit": null,
+    "from_raw": true,
+    "seg_file": null,
+    "image_regex": null,
+    "ambiguous_labels": "stop",
+    "manifest_flagged_files": {},
+    "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+    "git_dirty": false,
+    "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+    "checkpoint": "/content/drive/MyDrive/BrainMRI_Data/runs/M2-T04_nnunet/nnUNet_results/Dataset501_BraTS2021/nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth",
+    "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+    "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc",
+    "command": [
+      "nnUNetv2_predict",
+      "-i",
+      "/content/nnunet_work/images",
+      "-o",
+      "/content/drive/MyDrive/BrainMRI_Data/runs/M5-T02/C/predictions",
+      "-d",
+      "501",
+      "-c",
+      "3d_fullres",
+      "-f",
+      "0",
+      "-tr",
+      "nnUNetTrainer_50epochs",
+      "-chk",
+      "checkpoint_best.pth",
+      "--continue_prediction"
+    ]
+  },
+  "summary": {
+    "n_patients": 146,
+    "n_scans": 146,
+    "std": "sample (ddof=1)",
+    "WT": {
+      "dice_mean": 0.8914008979138283,
+      "dice_std": 0.11998212037744019,
+      "hd95_mean": 7.518186938018557,
+      "hd95_std": 11.573928983023084,
+      "n_hd95_nan": 1,
+      "worst_5": [
+        {
+          "id": "africa__BraTS-SSA-00215/000",
+          "patient": "africa__BraTS-SSA-00215",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "africa__BraTS-SSA-00153/000",
+          "patient": "africa__BraTS-SSA-00153",
+          "dice": 0.4502642674743156,
+          "hd95": 49.17926367068983
+        },
+        {
+          "id": "africa__BraTS-SSA-00166/000",
+          "patient": "africa__BraTS-SSA-00166",
+          "dice": 0.49114609917939456,
+          "hd95": 24.49489742783178
+        },
+        {
+          "id": "africa__BraTS-SSA-00200/000",
+          "patient": "africa__BraTS-SSA-00200",
+          "dice": 0.5525525039734376,
+          "hd95": 32.03123475609393
+        },
+        {
+          "id": "africa__BraTS-SSA-00128/000",
+          "patient": "africa__BraTS-SSA-00128",
+          "dice": 0.5560121967386982,
+          "hd95": 67.7421582177598
+        }
+      ]
+    },
+    "TC": {
+      "dice_mean": 0.7873167149396235,
+      "dice_std": 0.24546955386292377,
+      "hd95_mean": 9.286077976838465,
+      "hd95_std": 14.281488406266687,
+      "n_hd95_nan": 2,
+      "worst_5": [
+        {
+          "id": "africa__BraTS-SSA-00215/000",
+          "patient": "africa__BraTS-SSA-00215",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "africa__BraTS-SSA-00229/000",
+          "patient": "africa__BraTS-SSA-00229",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "africa__BraTS-SSA-00134/000",
+          "patient": "africa__BraTS-SSA-00134",
+          "dice": 0.00031490552834149754,
+          "hd95": 70.61869298902832
+        },
+        {
+          "id": "africa__BraTS-SSA-00200/000",
+          "patient": "africa__BraTS-SSA-00200",
+          "dice": 0.002781416910208606,
+          "hd95": 43.520110293977886
+        },
+        {
+          "id": "africa__BraTS-SSA-00110/000",
+          "patient": "africa__BraTS-SSA-00110",
+          "dice": 0.010593702271471744,
+          "hd95": 37.69615364994153
+        }
+      ]
+    },
+    "ET": {
+      "dice_mean": 0.7717375881174598,
+      "dice_std": 0.202830718292187,
+      "hd95_mean": 5.488606070635694,
+      "hd95_std": 9.079693616897389,
+      "n_hd95_nan": 2,
+      "worst_5": [
+        {
+          "id": "africa__BraTS-SSA-00073/000",
+          "patient": "africa__BraTS-SSA-00073",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "africa__BraTS-SSA-00215/000",
+          "patient": "africa__BraTS-SSA-00215",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "africa__BraTS-SSA-00200/000",
+          "patient": "africa__BraTS-SSA-00200",
+          "dice": 0.0021467688937568457,
+          "hd95": 44.28317965096906
+        },
+        {
+          "id": "africa__BraTS-SSA-00092/000",
+          "patient": "africa__BraTS-SSA-00092",
+          "dice": 0.048736462093862815,
+          "hd95": 10.44030650891055
+        },
+        {
+          "id": "africa__BraTS-SSA-00134/000",
+          "patient": "africa__BraTS-SSA-00134",
+          "dice": 0.054380664652567974,
+          "hd95": 60.09752837598896
+        }
+      ]
+    },
+    "expected_patients": 146,
+    "n_excluded": 0,
+    "excluded_reasons": {}
+  }
+}

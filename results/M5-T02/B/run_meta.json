@@ -1,0 +1,19 @@
+{
+  "mode": "FINAL",
+  "group": "B",
+  "date": "2026-12-03T21:11:28",
+  "dataset": "utsw",
+  "split": "external",
+  "limit": null,
+  "from_raw": true,
+  "seg_file": "rtumorseg_manual_correction.nii.gz",
+  "image_regex": "^brain_(?:t1|t1ce|t2|flair)\\.nii\\.gz$",
+  "ambiguous_labels": "keep",
+  "manifest_flagged_files": {},
+  "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+  "git_dirty": false,
+  "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+  "checkpoint": "/content/drive/MyDrive/BrainMRI_Data/runs/M2-T04_nnunet/nnUNet_results/Dataset501_BraTS2021/nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth",
+  "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+  "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc"
+}
