@@ -9,7 +9,7 @@ Research prototype only: these are scores on public datasets, not clinical perfo
 | --- | --- | --- |
 | nnU-Net (seg-model v1) on the 188 BraTS 2021 validation patients | `docs/TRAINING_NNUNET.md`, `results/M2-T04/` | Dice WT 0.935, TC 0.917, ET 0.872 (mean 0.908) |
 | 3D U-Net baseline (EXP-0001) on the same patients | `docs/TRAINING_BASELINE.md` | Dice TC 0.717, WT 0.848, ET 0.728 (mean 0.765) |
-| Final test, groups A, B, C, D1, D2 (M5-T02) | `BrainMRI_Data/runs/M5-T02/<group>/summary.json` | Group A passes when each region's mean Dice is at least the validation value minus 0.03 and the mean of the three is above 0.765 (`TEST_PLAN.md` section 5) |
+| Final test, groups A to D2 (M5-T02) | [`results/M5-T02/`](../results/M5-T02/README.md) (`summary.json` per group, in the repository) | Group A: Dice WT 0.930, TC 0.907, ET 0.867, pass rule passed (rule: each region at least the validation value minus 0.03, and the mean of the three above 0.765, `TEST_PLAN.md` section 5). B, C, D1, D2 are reported separately and never merged; their numbers are in the M5-T02 README |
 
 ## 2. What you need
 
@@ -22,7 +22,7 @@ Research prototype only: these are scores on public datasets, not clinical perfo
 
 ## 3. The check anyone can run (about 25 minutes on a T4)
 
-The final test itself runs **once** by design: the script refuses to write into a group folder that already exists.
+The final test itself ran **once** per group by design: the script refuses to write into a group folder that already exists.
 To check that your setup gives the same numbers, run the dry run on 10 unlocked validation patients, read from the raw BraTS archive:
 
 ```bash
@@ -45,9 +45,11 @@ from the Colab path in `bmts.data.cleaning.standardize.TARS`; pass `--tar <file>
 
 ## 4. Checking the final-test results without rerunning them
 
-Each finished group has four files in `BrainMRI_Data/runs/M5-T02/<group>/`: `per_case.csv`, `excluded.csv`, `summary.json`, `run_meta.json`.
-`run_meta.json` records the git commit, the plan commit, the checkpoint SHA-256 and the split-file SHA-256 used.
-Open `summary.json` for the means, the standard deviations, the HD95 `nan` counts and the 5 worst patients per region.
+The final-test files are in the repository: `results/M5-T02/<group>/` has `per_case.csv`, `excluded.csv`, `summary.json` and `run_meta.json`
+for groups A, B, C, D1 and D2, so nobody needs Drive access to check the numbers.
+`run_meta.json` records the code commit (`c6db7a8`), the plan commit (`e698951`), the checkpoint SHA-256 and the split-file SHA-256.
+To check a number, recompute the mean of a column of `per_case.csv` and compare it with `summary.json` and the table in `results/M5-T02/README.md`.
+The predicted masks stay on Drive (`BrainMRI_Data/runs/M5-T02/<group>/predictions/`).
 
 ## 5. Randomness
 
@@ -57,6 +59,7 @@ GPU results can differ in the last digits between GPU types, which is why the ch
 
 ## 6. Known limits
 
+- Groups D1 and D2 were run on a laptop GPU and the other groups on a Colab T4 (see the table in `results/M5-T02/README.md`), with the same code, plan and checkpoint. Only the 10-patient check (largest Dice difference 0.00005 against the earlier dry run, 1 Dec 2026) was compared across runs.
 - The package versions above come from the Colab session of 4 Dec 2026. Colab updates its packages over time, and `run_meta.json` does not store the torch version, so these may differ from the exact versions of the first runs. The check in section 3 is the test that they do not matter.
 - `docker-compose.yml` uses torch 2.11.0 for the app, the version that exported the TorchScript model; that is a different environment from this one.
 - The data, the checkpoint and the split file are not in the public repository, so outsiders cannot rerun anything without Drive access.
