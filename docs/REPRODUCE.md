@@ -18,7 +18,8 @@ Research prototype only: these are scores on public datasets, not clinical perfo
 - **Python 3.13** and the pinned packages: `pip install -r environment/requirements-repro.txt`.
 - **Access to the shared folder `BrainMRI_Data`** (Google Drive). It holds what the public repository cannot:
   `qc/split_v1.csv`, the nnU-Net checkpoint under `runs/M2-T04_nnunet/nnUNet_results/`, and the raw archives under `raw/`.
-  The checkpoint SHA-256 (`7dcb450b...a5e0`) and the split-file SHA-256 (`a11d0ab1...edac`) are checked by the code, so a wrong file stops the run.
+  The code checks the checkpoint SHA-256 (`7dcb450b...f5e0`) on every run and the split-file SHA-256 (`a11d0ab1...acedc`)
+  in final mode, so a wrong file stops the run.
 
 ## 3. The check anyone can run (about 25 minutes on a T4)
 
@@ -32,9 +33,12 @@ python scripts/final_test.py \
   --nnunet-results $BASE/runs/M2-T04_nnunet/nnUNet_results \
   --work-dir       /content/nnunet_work \
   --processed-root /content/processed \
-  --out-dir        $BASE/runs/M5-T02/dryrun_brats_raw \
+  --out-dir        $BASE/runs/M5-T02/check_$(date +%Y%m%d_%H%M) \
   --dataset brats2021 --split val --from-raw --limit 10
 ```
+
+Use a new, empty `--out-dir` every time. In a folder that already has a `per_case.csv`, the script keeps the patients
+already scored and does not score them again, so the check would only compare old numbers with themselves.
 
 Then compare `per_case.csv` of your run with `runs/M5-T02/dryrun_brats2021_val/per_case.csv`. The largest Dice difference
 must be below 0.001 (this is what cell 4 of `notebooks/11_m5_t02_final_test.ipynb` checks). The easiest way is to run that
@@ -49,6 +53,7 @@ The final-test files are in the repository: `results/M5-T02/<group>/` has `per_c
 for groups A, B, C, D1 and D2, so nobody needs Drive access to check the numbers.
 `run_meta.json` records the code commit (`c6db7a8`), the plan commit (`e698951`), the checkpoint SHA-256 and the split-file SHA-256.
 To check a number, recompute the mean of a column of `per_case.csv` and compare it with `summary.json` and the table in `results/M5-T02/README.md`.
+For group B, first keep only the rows where `table` is `main`: the file also has the patients scored on the whole tumor only.
 The predicted masks stay on Drive (`BrainMRI_Data/runs/M5-T02/<group>/predictions/`).
 
 ## 5. Randomness
