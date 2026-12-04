@@ -5,7 +5,7 @@
 DEPI (Digital Egypt Pioneers Initiative), AI & Data Science track, Machine Learning, 2026.
 Instructor: Eng. Aya Abdallah.
 Team: Mohamed Tagy, Alaa Emad, Hagar Aiman, Yasmin Mahmoud, Maryam Ahmed, Essam Mohamed.
-Source code: https://github.com/nhahub/NHA-5-187. Status on 31 Oct 2026.
+Source code: https://github.com/nhahub/NHA-5-187. Status on 4 Dec 2026.
 
 > **Decision-support research prototype only.** The system is not a medical device, it does not diagnose anyone, and it
 > has not been validated for clinical use. Every screen, report and slide must say so.
@@ -54,13 +54,13 @@ The project ran for six weeks. The milestones overlap so that the team could wor
 team's Notion board: 30 tasks, each with an owner, a start date, a deadline (11:59 pm Cairo time), a "done when"
 condition and the tasks it depends on.
 
-| Milestone | Dates (2026) | Main outputs | Status on 31 Oct |
+| Milestone | Dates (2026) | Main outputs | Status on 4 Dec |
 | --- | --- | --- | --- |
 | M1 – Data foundation | 23 Sep – 4 Oct | Datasets, checksums, cleaned scans, patient split with a locked test set, data loader, [EDA report](EDA_REPORT.md) | Done |
 | M2 – Segmentation model | 26 Sep – 9 Oct | Experiment tracking, metrics, 3D U-Net baseline, nnU-Net, slice viewer, registered model with [model card](../models/registry/seg-model/v1/model_card.md) | Done |
 | M3 – Quantitative analysis | 10 – 18 Oct | Volumes, change over time, radiomics, confidence maps, one [analysis pipeline](PIPELINE.md) | Done |
-| M4 – Application and deployment | 17 – 28 Oct | [Fast model](DEPLOY_MODEL.md), FastAPI backend, web interface, Docker, Azure, app test | In progress: model and backend done; web interface in progress; Docker, Azure and the app test not started |
-| M5 – Final validation and delivery | 15 – 31 Oct | Final test plan and run, final report, presentation and demo, reproducibility package | Not started |
+| M4 – Application and deployment | 17 – 28 Oct | [Fast model](DEPLOY_MODEL.md), FastAPI backend, web interface, Docker, Azure, app test | Done |
+| M5 – Final validation and delivery | 15 – 31 Oct | Final test plan and run, final report, presentation and demo, reproducibility package | In progress: test plan locked and [final test](../results/M5-T02/README.md) done; report, presentation and package in progress |
 
 ### 1.4 Tasks
 
@@ -86,18 +86,18 @@ condition and the tasks it depends on.
 | M3-T06 | Milestone 3 review | Essam Mohamed | 17 → 18 Oct | Done |
 | M4-T01 | Package the model for fast prediction | Mohamed Tagy | 17 → 18 Oct | Done |
 | M4-T02 | Build the FastAPI backend | Maryam Ahmed | 19 → 20 Oct | Done |
-| M4-T03 | Build the web interface | Essam Mohamed | 21 → 26 Oct | In progress |
-| M4-T04 | Put everything in Docker | Alaa Emad | 21 → 23 Oct | Not started |
-| M4-T05 | Deploy to Azure | Yasmin Mahmoud | 24 → 26 Oct | Not started |
-| M4-T06 | Milestone 4 review: test the full app | Hagar Aiman | 27 → 28 Oct | Not started |
-| M5-T01 | Freeze the final test plan | Yasmin Mahmoud | 15 → 16 Oct | Not started |
-| M5-T02 | Run the final tests | Maryam Ahmed | 21 → 28 Oct | Not started |
-| M5-T03 | Write the final report | Hagar Aiman | 29 → 30 Oct | Not started |
-| M5-T04 | Prepare the presentation and demo | Essam Mohamed | 29 → 30 Oct | Not started |
-| M5-T05 | Package the code so results can be repeated | Alaa Emad | 29 → 30 Oct | Not started |
-| M5-T06 | Milestone 5 review and submission | Mohamed Tagy | 31 → 31 Oct | Not started |
+| M4-T03 | Build the web interface | Essam Mohamed | 21 → 26 Oct | Done |
+| M4-T04 | Put everything in Docker | Alaa Emad | 21 → 23 Oct | Done |
+| M4-T05 | Deploy to Azure | Yasmin Mahmoud | 24 → 26 Oct | Done |
+| M4-T06 | Milestone 4 review: test the full app | Hagar Aiman | 27 → 28 Oct | Done |
+| M5-T01 | Freeze the final test plan | Yasmin Mahmoud | 15 → 16 Oct | Done (locked 1 Dec) |
+| M5-T02 | Run the final tests | Maryam Ahmed | 21 → 28 Oct | Done (completed by Hagar Aiman and Mohamed Tagy) |
+| M5-T03 | Write the final report | Hagar Aiman | 29 → 30 Oct | In progress |
+| M5-T04 | Prepare the presentation and demo | Essam Mohamed | 29 → 30 Oct | In progress |
+| M5-T05 | Package the code so results can be repeated | Alaa Emad | 29 → 30 Oct | In progress |
+| M5-T06 | Milestone 5 review and submission | Mohamed Tagy | 31 → 31 Oct | In progress |
 
-Several M4 and M5 tasks are past their deadlines. The new dates have not been set yet.
+M4 and M5 ran past the planned dates; the final test ran from 1 to 3 Dec 2026.
 
 ### 1.5 Team roles
 
