@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "mode": "FINAL",
+    "group": "D1",
+    "date": "2026-12-02T19:35:26",
+    "dataset": "mu",
+    "split": "test",
+    "limit": null,
+    "from_raw": true,
+    "seg_file": null,
+    "image_regex": null,
+    "ambiguous_labels": "stop",
+    "manifest_flagged_files": {},
+    "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+    "git_dirty": false,
+    "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+    "checkpoint": "D:\\Studies\\Depi\\Project\\final_test\\model\\nnUNet_results\\Dataset501_BraTS2021\\nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres\\fold_0\\checkpoint_best.pth",
+    "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+    "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc",
+    "command": [
+      "nnUNetv2_predict",
+      "-i",
+      "D:\\Studies\\Depi\\Project\\final_test\\work\\D1\\images",
+      "-o",
+      "D:\\Studies\\Depi\\Project\\final_test\\results\\M5-T02\\D1\\predictions",
+      "-d",
+      "501",
+      "-c",
+      "3d_fullres",
+      "-f",
+      "0",
+      "-tr",
+      "nnUNetTrainer_50epochs",
+      "-chk",
+      "checkpoint_best.pth",
+      "--continue_prediction"
+    ]
+  },
+  "summary": {
+    "n_patients": 30,
+    "n_scans": 110,
+    "std": "sample (ddof=1)",
+    "WT": {
+      "dice_mean": 0.7698193479420683,
+      "dice_std": 0.22584396901099218,
+      "hd95_mean": 11.55419916849703,
+      "hd95_std": 16.341535886194524,
+      "n_hd95_nan": 2,
+      "worst_5": [
+        {
+          "id": "mu__PatientID_0236/Timepoint_3",
+          "patient": "mu__PatientID_0236",
+          "dice": 0.0,
+          "hd95": 77.3692445355388
+        },
+        {
+          "id": "mu__PatientID_0236/Timepoint_6",
+          "patient": "mu__PatientID_0236",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0261/Timepoint_1",
+          "patient": "mu__PatientID_0261",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0268/Timepoint_3",
+          "patient": "mu__PatientID_0268",
+          "dice": 0.0,
+          "hd95": 72.15261403371724
+        },
+        {
+          "id": "mu__PatientID_0268/Timepoint_6",
+          "patient": "mu__PatientID_0268",
+          "dice": 0.0,
+          "hd95": 53.319789947073126
+        }
+      ]
+    },
+    "TC": {
+      "dice_mean": 0.506324740997968,
+      "dice_std": 0.3716554173280981,
+      "hd95_mean": 10.161648668348011,
+      "hd95_std": 11.336210366484078,
+      "n_hd95_nan": 11,
+      "worst_5": [
+        {
+          "id": "mu__PatientID_0025/Timepoint_3",
+          "patient": "mu__PatientID_0025",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0044/Timepoint_1",
+          "patient": "mu__PatientID_0044",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0053/Timepoint_1",
+          "patient": "mu__PatientID_0053",
+          "dice": 0.0,
+          "hd95": 54.46099521676041
+        },
+        {
+          "id": "mu__PatientID_0053/Timepoint_3",
+          "patient": "mu__PatientID_0053",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0186/Timepoint_1",
+          "patient": "mu__PatientID_0186",
+          "dice": 0.0,
+          "hd95": 25.47645936382649
+        }
+      ]
+    },
+    "ET": {
+      "dice_mean": 0.6395866648874028,
+      "dice_std": 0.33562380292424315,
+      "hd95_mean": 6.87795486223866,
+      "hd95_std": 10.41558489136576,
+      "n_hd95_nan": 14,
+      "worst_5": [
+        {
+          "id": "mu__PatientID_0025/Timepoint_3",
+          "patient": "mu__PatientID_0025",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0044/Timepoint_1",
+          "patient": "mu__PatientID_0044",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0053/Timepoint_1",
+          "patient": "mu__PatientID_0053",
+          "dice": 0.0,
+          "hd95": 52.005287972680854
+        },
+        {
+          "id": "mu__PatientID_0053/Timepoint_3",
+          "patient": "mu__PatientID_0053",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "mu__PatientID_0186/Timepoint_1",
+          "patient": "mu__PatientID_0186",
+          "dice": 0.0,
+          "hd95": 22.78922833387714
+        }
+      ]
+    },
+    "expected_patients": 30,
+    "n_excluded": 0,
+    "excluded_reasons": {}
+  }
+}

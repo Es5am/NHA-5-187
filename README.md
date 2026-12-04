@@ -10,15 +10,15 @@ change over time, radiomics, a confidence map and a web app.
 > **Decision-support research prototype only.** It is not a medical device, it does not diagnose anyone, and it has
 > not been validated for clinical use.
 
-## Status (23 Nov 2026)
+## Status (4 Dec 2026)
 
 | Milestone | State |
 | --- | --- |
 | M1 – Data foundation | Done: datasets downloaded, every file checksummed, scans cleaned, patients split (locked test set), [EDA report](docs/EDA_REPORT.md) |
 | M2 – Segmentation model | Done: nnU-Net selected and registered with an approved [model card](models/registry/seg-model/v1/model_card.md) |
 | M3 – Analysis (volumes, change over time, radiomics, confidence map) | Done: volumes ([`results/M3-T01`](results/M3-T01/README.md)), change over time ([`results/M3-T02`](results/M3-T02/README.md)), radiomics ([`results/M3-T03`](results/M3-T03/README.md)), [confidence maps](docs/UNCERTAINTY.md), all in one [analysis pipeline](docs/PIPELINE.md) |
-| M4 – App and deployment | In progress: seg-model v1 [packaged for fast prediction](docs/DEPLOY_MODEL.md) (2.1 s per scan on a T4; [`results/M4-T01`](results/M4-T01/README.md)), FastAPI backend (`api/`), web interface for one scan or several visits (`apps/web_interface_m4_t03.py`) and Docker (`docker-compose.yml`) done; Azure deployment ([`deploy/azure.md`](deploy/azure.md)) and the app test in progress |
-| M5 – Final tests and delivery | Not started |
+| M4 – App and deployment | Done: seg-model v1 [packaged for fast prediction](docs/DEPLOY_MODEL.md) (2.1 s per scan on a T4; [`results/M4-T01`](results/M4-T01/README.md)), FastAPI backend (`api/`), web interface for one scan or several visits (`apps/web_interface_m4_t03.py`) and Docker (`docker-compose.yml`), deployed on Azure ([`deploy/azure.md`](deploy/azure.md)) and tested end to end, locally and on Azure ([`results/M4-T06`](results/M4-T06/README.md)) |
+| M5 – Final tests and delivery | In progress: test plan locked before any result ([`docs/TEST_PLAN.md`](docs/TEST_PLAN.md)); final test done on all five groups ([`results/M5-T02`](results/M5-T02/README.md)): locked BraTS test Dice WT 0.930, TC 0.907, ET 0.867, pass rule passed; final report, presentation and reproducibility package in progress |
 
 Scores on the 188 BraTS 2021 validation patients (the locked test patients have not been used yet):
 
@@ -50,14 +50,14 @@ the team's Google Drive; the repository keeps only code, configs, small result f
 | `src/bmts/` | Python package: scan cleaning (`data/cleaning`), data loader (`data/datasets`, `data/augmentation`), metrics (`evaluation`), 3D U-Net model and training loop (`segmentation`), split rules (`data/splits.py`), volumes and change over time (`quantitative`), radiomics (`radiomics`), confidence maps (`uncertainty`), the analysis pipeline (`pipeline`), the exported model and fast segmenter (`deploy`) |
 | `configs/` | YAML settings for data, models and experiments (`training/EXP-0001.yaml`) |
 | `scripts/` | Command-line tools: `download_data.py`, `smoke_train.py`, `train.py`, `eda.py`, `uncertainty.py`, `analyze.py` (the whole analysis for one patient), `export_model.py` and `segment.py` (fast prediction) |
-| `notebooks/` | Colab notebooks, numbered in the order they are used (download → patient list → loader test → training → EDA → M3 tasks → `08_m3_t05_analysis_pipeline` → `09_m4_t01_export_model` → `10_m4_t06_demo_cases`, which puts ready-to-upload test scans in `BrainMRI_Data/demo_cases/`), plus the M2 comparison and viewer notebooks |
+| `notebooks/` | Colab notebooks, numbered in the order they are used (download → patient list → loader test → training → EDA → M3 tasks → `08_m3_t05_analysis_pipeline` → `09_m4_t01_export_model` → `10_m4_t06_demo_cases`, which puts ready-to-upload test scans in `BrainMRI_Data/demo_cases/` → `11_m5_t02_final_test`, the final test, one group per session), plus the M2 comparison and viewer notebooks |
 | `apps/` | MRI slice viewer with the tumor mask on top (Streamlit) |
 | `models/registry/` | Registered model versions: model card, manifest, inference settings, nnU-Net plans (weights on Drive) |
-| `results/` | Small result files: EDA tables and charts (`eda/`), the M2-T04 model comparison, one folder per M3 task, the M4-T01 speed check |
+| `results/` | Small result files: EDA tables and charts (`eda/`), the M2-T04 model comparison, one folder per M3 task, the M4-T01 speed check, the M4-T06 app review, the M5-T02 final test |
 | `data/manifests/` | Patient list and per-file SHA-256 checksums of every dataset |
 | `docs/` | Project structure, dataset research, how-to guides and results |
 | `tests/` | Automated tests (`pytest tests`) |
-| `Reports/` | Milestone reports |
+| `Reports/` | Milestone reports and the project infographic (`Infographic_A3.pdf`) |
 
 ## Running it
 

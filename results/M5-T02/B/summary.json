@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "mode": "FINAL",
+    "group": "B",
+    "date": "2026-12-03T21:11:28",
+    "dataset": "utsw",
+    "split": "external",
+    "limit": null,
+    "from_raw": true,
+    "seg_file": "rtumorseg_manual_correction.nii.gz",
+    "image_regex": "^brain_(?:t1|t1ce|t2|flair)\\.nii\\.gz$",
+    "ambiguous_labels": "keep",
+    "manifest_flagged_files": {},
+    "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+    "git_dirty": false,
+    "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+    "checkpoint": "/content/drive/MyDrive/BrainMRI_Data/runs/M2-T04_nnunet/nnUNet_results/Dataset501_BraTS2021/nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth",
+    "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+    "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc",
+    "command": [
+      "nnUNetv2_predict",
+      "-i",
+      "/content/nnunet_work/images",
+      "-o",
+      "/content/drive/MyDrive/BrainMRI_Data/runs/M5-T02/B/predictions",
+      "-d",
+      "501",
+      "-c",
+      "3d_fullres",
+      "-f",
+      "0",
+      "-tr",
+      "nnUNetTrainer_50epochs",
+      "-chk",
+      "checkpoint_best.pth",
+      "--continue_prediction"
+    ]
+  },
+  "summary": {
+    "n_patients": 241,
+    "n_scans": 241,
+    "std": "sample (ddof=1)",
+    "WT": {
+      "dice_mean": 0.9182574064051581,
+      "dice_std": 0.11419161716829539,
+      "hd95_mean": 5.676870826212771,
+      "hd95_std": 14.534615805279715,
+      "n_hd95_nan": 0,
+      "worst_5": [
+        {
+          "id": "utsw__BT0848/0",
+          "patient": "utsw__BT0848",
+          "dice": 0.10970724191063175,
+          "hd95": 72.09022125087424
+        },
+        {
+          "id": "utsw__BT0812/0",
+          "patient": "utsw__BT0812",
+          "dice": 0.19786320407611988,
+          "hd95": 80.95060222135473
+        },
+        {
+          "id": "utsw__BT0712/0",
+          "patient": "utsw__BT0712",
+          "dice": 0.3365064458294203,
+          "hd95": 106.17909398747005
+        },
+        {
+          "id": "utsw__BT0635/0",
+          "patient": "utsw__BT0635",
+          "dice": 0.3855316985989162,
+          "hd95": 49.907915042996606
+        },
+        {
+          "id": "utsw__BT0273/0",
+          "patient": "utsw__BT0273",
+          "dice": 0.5320123526237845,
+          "hd95": 14.177446878757825
+        }
+      ]
+    },
+    "TC": {
+      "dice_mean": 0.6333527931881762,
+      "dice_std": 0.427227805326079,
+      "hd95_mean": 7.815947811013128,
+      "hd95_std": 12.448752639111563,
+      "n_hd95_nan": 29,
+      "worst_5": [
+        {
+          "id": "utsw__BT0003/0",
+          "patient": "utsw__BT0003",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0015/0",
+          "patient": "utsw__BT0015",
+          "dice": 0.0,
+          "hd95": 20.904544960366874
+        },
+        {
+          "id": "utsw__BT0179/0",
+          "patient": "utsw__BT0179",
+          "dice": 0.0,
+          "hd95": 17.434013292331823
+        },
+        {
+          "id": "utsw__BT0204/0",
+          "patient": "utsw__BT0204",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0221/0",
+          "patient": "utsw__BT0221",
+          "dice": 0.0,
+          "hd95": null
+        }
+      ]
+    },
+    "ET": {
+      "dice_mean": 0.6806559974349994,
+      "dice_std": 0.3938185722543113,
+      "hd95_mean": 3.939074392897615,
+      "hd95_std": 9.830845493393033,
+      "n_hd95_nan": 52,
+      "worst_5": [
+        {
+          "id": "utsw__BT0003/0",
+          "patient": "utsw__BT0003",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0089/0",
+          "patient": "utsw__BT0089",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0172/0",
+          "patient": "utsw__BT0172",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0190/0",
+          "patient": "utsw__BT0190",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "utsw__BT0221/0",
+          "patient": "utsw__BT0221",
+          "dice": 0.0,
+          "hd95": null
+        }
+      ]
+    },
+    "expected_patients": 625,
+    "n_excluded": 268,
+    "excluded_reasons": {
+      "no expert mask": 263,
+      "mask has an undocumented label (5)": 5
+    },
+    "wt_only_table": {
+      "n_patients": 357,
+      "n_scans": 357,
+      "std": "sample (ddof=1)",
+      "WT": {
+        "dice_mean": 0.9009353470331664,
+        "dice_std": 0.11170370406529093,
+        "hd95_mean": 7.118506999545354,
+        "hd95_std": 15.977888066252415,
+        "n_hd95_nan": 0,
+        "worst_5": [
+          {
+            "id": "utsw__BT0848/0",
+            "patient": "utsw__BT0848",
+            "dice": 0.10970724191063175,
+            "hd95": 72.09022125087424
+          },
+          {
+            "id": "utsw__BT0812/0",
+            "patient": "utsw__BT0812",
+            "dice": 0.19786320407611988,
+            "hd95": 80.95060222135473
+          },
+          {
+            "id": "utsw__BT0712/0",
+            "patient": "utsw__BT0712",
+            "dice": 0.3365064458294203,
+            "hd95": 106.17909398747005
+          },
+          {
+            "id": "utsw__BT0635/0",
+            "patient": "utsw__BT0635",
+            "dice": 0.3855316985989162,
+            "hd95": 49.907915042996606
+          },
+          {
+            "id": "utsw__BT0157/0",
+            "patient": "utsw__BT0157",
+            "dice": 0.4223203645285664,
+            "hd95": 98.73879680331518
+          }
+        ]
+      }
+    },
+    "notes": [
+      "UTSW-Glioma: the reference mask is rtumorseg_manual_correction (362 refined patients). Patients without a refined mask are not scored. The published description (TCIA collection page, Reddy et al. 2026) does not document the meaning of labels 3 and 5 in the refined masks: patients with label 5 are not scored, and patients with label 3 are only in the WT-only table (WT = every non-zero label); the main table uses the patients whose mask has only labels 0, 1, 2 and 4."
+    ]
+  }
+}

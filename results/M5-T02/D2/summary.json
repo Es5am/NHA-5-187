@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "mode": "FINAL",
+    "group": "D2",
+    "date": "2026-12-02T19:45:06",
+    "dataset": "rhuh",
+    "split": "test",
+    "limit": null,
+    "from_raw": true,
+    "seg_file": null,
+    "image_regex": null,
+    "ambiguous_labels": "stop",
+    "manifest_flagged_files": {},
+    "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+    "git_dirty": false,
+    "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+    "checkpoint": "D:\\Studies\\Depi\\Project\\final_test\\model\\nnUNet_results\\Dataset501_BraTS2021\\nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres\\fold_0\\checkpoint_best.pth",
+    "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+    "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc",
+    "command": [
+      "nnUNetv2_predict",
+      "-i",
+      "D:\\Studies\\Depi\\Project\\final_test\\work\\D2\\images",
+      "-o",
+      "D:\\Studies\\Depi\\Project\\final_test\\results\\M5-T02\\D2\\predictions",
+      "-d",
+      "501",
+      "-c",
+      "3d_fullres",
+      "-f",
+      "0",
+      "-tr",
+      "nnUNetTrainer_50epochs",
+      "-chk",
+      "checkpoint_best.pth",
+      "--continue_prediction"
+    ]
+  },
+  "summary": {
+    "n_patients": 6,
+    "n_scans": 18,
+    "std": "sample (ddof=1)",
+    "WT": {
+      "dice_mean": 0.7941507416148608,
+      "dice_std": 0.21887848741902396,
+      "hd95_mean": 9.53625984407492,
+      "hd95_std": 11.815926110132771,
+      "n_hd95_nan": 0,
+      "worst_5": [
+        {
+          "id": "rhuh__RHUH-0020/1",
+          "patient": "rhuh__RHUH-0020",
+          "dice": 0.3724240299418102,
+          "hd95": 31.04834939252005
+        },
+        {
+          "id": "rhuh__RHUH-0007/1",
+          "patient": "rhuh__RHUH-0007",
+          "dice": 0.3726432170637444,
+          "hd95": 33.481338085566414
+        },
+        {
+          "id": "rhuh__RHUH-0020/2",
+          "patient": "rhuh__RHUH-0020",
+          "dice": 0.5107733929631316,
+          "hd95": 31.400636936215164
+        },
+        {
+          "id": "rhuh__RHUH-0026/1",
+          "patient": "rhuh__RHUH-0026",
+          "dice": 0.5570477502295684,
+          "hd95": 8.0
+        },
+        {
+          "id": "rhuh__RHUH-0013/1",
+          "patient": "rhuh__RHUH-0013",
+          "dice": 0.6563114562847905,
+          "hd95": 17.916472867168917
+        }
+      ]
+    },
+    "TC": {
+      "dice_mean": 0.5623171925015934,
+      "dice_std": 0.4646514420810759,
+      "hd95_mean": 12.097976940250934,
+      "hd95_std": 19.230414292154144,
+      "n_hd95_nan": 5,
+      "worst_5": [
+        {
+          "id": "rhuh__RHUH-0007/1",
+          "patient": "rhuh__RHUH-0007",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0016/1",
+          "patient": "rhuh__RHUH-0016",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0020/1",
+          "patient": "rhuh__RHUH-0020",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0026/1",
+          "patient": "rhuh__RHUH-0026",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0040/1",
+          "patient": "rhuh__RHUH-0040",
+          "dice": 0.0,
+          "hd95": null
+        }
+      ]
+    },
+    "ET": {
+      "dice_mean": 0.5548699697485366,
+      "dice_std": 0.45396062088222006,
+      "hd95_mean": 11.873546347345476,
+      "hd95_std": 19.963171883409426,
+      "n_hd95_nan": 5,
+      "worst_5": [
+        {
+          "id": "rhuh__RHUH-0007/1",
+          "patient": "rhuh__RHUH-0007",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0016/1",
+          "patient": "rhuh__RHUH-0016",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0020/1",
+          "patient": "rhuh__RHUH-0020",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0026/1",
+          "patient": "rhuh__RHUH-0026",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "rhuh__RHUH-0040/1",
+          "patient": "rhuh__RHUH-0040",
+          "dice": 0.0,
+          "hd95": null
+        }
+      ]
+    },
+    "expected_patients": 6,
+    "n_excluded": 0,
+    "excluded_reasons": {}
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "meta": {
+    "mode": "FINAL",
+    "group": "A",
+    "date": "2026-12-02T00:18:30",
+    "dataset": "brats2021",
+    "split": "test",
+    "limit": null,
+    "from_raw": true,
+    "seg_file": null,
+    "image_regex": null,
+    "ambiguous_labels": "stop",
+    "manifest_flagged_files": {
+      "unreadable: HeaderDataError": 248
+    },
+    "git_head": "c6db7a8127ebef28c25c5e292613b993db74086e",
+    "git_dirty": false,
+    "plan_commit": "e6989510885868242b2a182bc297d30656766a2d",
+    "checkpoint": "/content/drive/MyDrive/BrainMRI_Data/runs/M2-T04_nnunet/nnUNet_results/Dataset501_BraTS2021/nnUNetTrainer_50epochs__nnUNetPlans__3d_fullres/fold_0/checkpoint_best.pth",
+    "checkpoint_sha256": "7dcb450bf5455a0c62c9e1b368ee6341c687f555528d5ed3cd3399d88ea0f5e0",
+    "split_csv_sha256": "a11d0ab1b19ebfa9845970b2532f50a184da43ec91fbda2c4a640c1cee5acedc",
+    "command": [
+      "nnUNetv2_predict",
+      "-i",
+      "/content/nnunet_work/images",
+      "-o",
+      "/content/drive/MyDrive/BrainMRI_Data/runs/M5-T02/A/predictions",
+      "-d",
+      "501",
+      "-c",
+      "3d_fullres",
+      "-f",
+      "0",
+      "-tr",
+      "nnUNetTrainer_50epochs",
+      "-chk",
+      "checkpoint_best.pth",
+      "--continue_prediction"
+    ]
+  },
+  "summary": {
+    "n_patients": 188,
+    "n_scans": 188,
+    "std": "sample (ddof=1)",
+    "WT": {
+      "dice_mean": 0.9295550198305031,
+      "dice_std": 0.0735910885399239,
+      "hd95_mean": 4.867697016006065,
+      "hd95_std": 11.793938827902176,
+      "n_hd95_nan": 0,
+      "worst_5": [
+        {
+          "id": "brats2021__BraTS2021_01482/0",
+          "patient": "brats2021__BraTS2021_01482",
+          "dice": 0.565972807934955,
+          "hd95": 96.88137075826292
+        },
+        {
+          "id": "brats2021__BraTS2021_01365/0",
+          "patient": "brats2021__BraTS2021_01365",
+          "dice": 0.6330238988741853,
+          "hd95": 14.142135623730951
+        },
+        {
+          "id": "brats2021__BraTS2021_01560/0",
+          "patient": "brats2021__BraTS2021_01560",
+          "dice": 0.6397321540114435,
+          "hd95": 21.235582724295334
+        },
+        {
+          "id": "brats2021__BraTS2021_00753/0",
+          "patient": "brats2021__BraTS2021_00753",
+          "dice": 0.6630151278038602,
+          "hd95": 4.123105625617661
+        },
+        {
+          "id": "brats2021__BraTS2021_00494/0",
+          "patient": "brats2021__BraTS2021_00494",
+          "dice": 0.7042616349221624,
+          "hd95": 22.847319317591726
+        }
+      ]
+    },
+    "TC": {
+      "dice_mean": 0.9066769205962841,
+      "dice_std": 0.1508288119416434,
+      "hd95_mean": 4.340198894325612,
+      "hd95_std": 13.622150353519544,
+      "n_hd95_nan": 0,
+      "worst_5": [
+        {
+          "id": "brats2021__BraTS2021_00597/0",
+          "patient": "brats2021__BraTS2021_00597",
+          "dice": 0.10580766517752174,
+          "hd95": 18.894443627691185
+        },
+        {
+          "id": "brats2021__BraTS2021_01438/0",
+          "patient": "brats2021__BraTS2021_01438",
+          "dice": 0.2312883828045036,
+          "hd95": 24.1039415863879
+        },
+        {
+          "id": "brats2021__BraTS2021_01482/0",
+          "patient": "brats2021__BraTS2021_01482",
+          "dice": 0.2364500792393027,
+          "hd95": 104.36665940490072
+        },
+        {
+          "id": "brats2021__BraTS2021_01605/0",
+          "patient": "brats2021__BraTS2021_01605",
+          "dice": 0.3363072017368296,
+          "hd95": 32.78719262151
+        },
+        {
+          "id": "brats2021__BraTS2021_01636/0",
+          "patient": "brats2021__BraTS2021_01636",
+          "dice": 0.34480657934815717,
+          "hd95": 15.0
+        }
+      ]
+    },
+    "ET": {
+      "dice_mean": 0.8672043105304602,
+      "dice_std": 0.18338100038086025,
+      "hd95_mean": 2.621709685790073,
+      "hd95_std": 7.945420238157636,
+      "n_hd95_nan": 4,
+      "worst_5": [
+        {
+          "id": "brats2021__BraTS2021_00597/0",
+          "patient": "brats2021__BraTS2021_00597",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "brats2021__BraTS2021_01435/0",
+          "patient": "brats2021__BraTS2021_01435",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "brats2021__BraTS2021_01486/0",
+          "patient": "brats2021__BraTS2021_01486",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "brats2021__BraTS2021_01494/0",
+          "patient": "brats2021__BraTS2021_01494",
+          "dice": 0.0,
+          "hd95": null
+        },
+        {
+          "id": "brats2021__BraTS2021_01500/0",
+          "patient": "brats2021__BraTS2021_01500",
+          "dice": 0.04308797127468582,
+          "hd95": 15.620499351813308
+        }
+      ]
+    },
+    "expected_patients": 188,
+    "n_excluded": 0,
+    "excluded_reasons": {},
+    "pass_rule": {
+      "WT": {
+        "mean": 0.9295550198305031,
+        "validation": 0.935,
+        "gap": -0.005444980169496905,
+        "ok": true
+      },
+      "TC": {
+        "mean": 0.9066769205962841,
+        "validation": 0.917,
+        "gap": -0.010323079403715907,
+        "ok": true
+      },
+      "ET": {
+        "mean": 0.8672043105304602,
+        "validation": 0.872,
+        "gap": -0.004795689469539788,
+        "ok": true
+      },
+      "mean_of_three": {
+        "value": 0.9011454169857491,
+        "baseline": 0.765,
+        "ok": true
+      },
+      "passed": true
+    }
+  }
+}
