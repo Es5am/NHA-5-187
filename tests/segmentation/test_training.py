@@ -164,7 +164,11 @@ class _NanOnce(torch.nn.Module):
 def test_a_single_bad_step_is_skipped_and_logged(setup, monkeypatch):
     import bmts.segmentation.training.trainer as trainer
     monkeypatch.setattr(trainer, "DiceCELoss", lambda **_: _NanOnce(lambda call: call == 1))
-    result = train(_config(setup, epochs=2), log=lambda *_: None)
+    cfg = _config(setup, epochs=2)
+    # Full precision, so the NaN step is skipped on any machine. With a GPU, mixed precision would redo the step in
+    # float32 and nothing would be skipped (that path is checked by test_half_precision_overflow_is_redone_in_full_precision).
+    cfg["exp"]["training"]["amp"] = False
+    result = train(cfg, log=lambda *_: None)
     assert result["finished"]
     run = _client(setup).search_runs([_client(setup).get_experiment_by_name("test_experiment").experiment_id])[0]
     client = _client(setup)
