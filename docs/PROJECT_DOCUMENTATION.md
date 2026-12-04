@@ -376,7 +376,8 @@ runs.
 
 1. **Decision support, not diagnosis.** A visible notice on every screen and in every exported result.
 2. **The image comes first.** The scan and the mask take most of the screen; the numbers sit beside them.
-3. **Show uncertainty.** The confidence map is one click away, so a doctor knows where to check the mask.
+3. **Show uncertainty.** The analysis pipeline saves a confidence map next to every mask, so a doctor knows where to
+   check it. The web app does not show this map yet (future work).
 4. **Plain words.** Region names are spelled out ("Enhancing tumor (ET)"), and volumes are given in cm³.
 5. **Same colors everywhere.** NCR orange `#eb6834`, edema green `#1baf7a`, enhancing tumor pink `#e87ba4`, resection
    cavity amber `#eda100`, uncertainty yellow to red. The viewer and the web interface use these colors too. The colors are also told apart by legend and text, not by color alone.
@@ -393,7 +394,7 @@ flowchart LR
     D --> E
     E -- No --> F[Message: what is wrong<br/>and how to fix it] --> B
     E -- Yes --> G[Model runs<br/>about 2 s per scan on GPU]
-    G --> H[Results: scan viewer with mask,<br/>volumes, confidence map]
+    G --> H[Results: scan viewer with mask<br/>and volumes]
     H --> I{Several visits?}
     I -- Yes --> J[Change table and chart<br/>between visits]
     I -- No --> K[Download mask and CSV]
@@ -418,7 +419,9 @@ mask on top:
 - the viewer with a color legend; the service address, timings and file paths in collapsed "Technical" sections;
 - the notice that a doctor must interpret the results at the top of the page.
 
-The layouts below were the design reference for its screens.
+The layouts below were the design reference for its screens. The confidence panel, the radiomics option and the
+download buttons in these sketches were not built into the web app: confidence maps and radiomics come from the
+[analysis pipeline](PIPELINE.md).
 
 Screen 1: upload
 ```
