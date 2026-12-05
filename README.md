@@ -20,7 +20,7 @@ change over time, radiomics, a confidence map and a web app.
 | M4 – App and deployment | Done: seg-model v1 [packaged for fast prediction](docs/DEPLOY_MODEL.md) (2.1 s per scan on a T4; [`results/M4-T01`](results/M4-T01/README.md)), FastAPI backend (`api/`), web interface for one scan or several visits (`apps/web_interface_m4_t03.py`) and Docker (`docker-compose.yml`), deployed on Azure ([`deploy/azure.md`](deploy/azure.md)) and tested end to end, locally and on Azure ([`results/M4-T06`](results/M4-T06/README.md)) |
 | M5 – Final tests and delivery | In progress: test plan locked before any result ([`docs/TEST_PLAN.md`](docs/TEST_PLAN.md)); final test done on all five groups ([`results/M5-T02`](results/M5-T02/README.md)): locked BraTS test Dice WT 0.930, TC 0.907, ET 0.867, pass rule passed; final report and presentation in progress; reproducibility package ([`docs/REPRODUCE.md`](docs/REPRODUCE.md)) in review |
 
-Scores on the 188 BraTS 2021 validation patients (the locked test patients have not been used yet):
+Scores on the 188 BraTS 2021 validation patients (used to choose the model; the locked test results are in [`results/M5-T02`](results/M5-T02/README.md)):
 
 | Model | Dice TC | Dice WT | Dice ET | Mean Dice | Details |
 | --- | --- | --- | --- | --- | --- |
